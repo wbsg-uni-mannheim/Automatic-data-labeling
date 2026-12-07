@@ -77,6 +77,20 @@ conda activate ditto-modern
 
 The Qwen3 students use a separate environment (`scripts/archive/qwen_internal/setup_env.sh`). [`artifacts/USAGE.md`](artifacts/USAGE.md) gives the commands to build a training set with each selection strategy, to post-process it, and to train and evaluate Ditto, XGBoost, and Qwen3 students on the released sets.
 
+## License
+
+- **Code, prompts and machine-labeled training sets** of this repository are released under the [Apache License 2.0](LICENSE). Copyright 2026 Aaron Steiner and Christian Bizer, University of Mannheim.
+- **Benchmark datasets** are not ours. The files under [`benchmarks/`](benchmarks/) and the records inside the machine-labeled training sets are copies or converted versions of datasets from other publishers, included so that the runs can be repeated. They stay under the terms of their publishers. Please check the original source before reuse and cite the original papers.
+- **Third-party code** under `third_party/` is derived from other projects and keeps their licence. The `ORIGIN.md` in each folder names the source. `ditto_modern` follows [Ditto](https://github.com/megagonlabs/ditto), which is released under the Apache License 2.0.
+
+| Dataset | Publisher / source |
+|---|---|
+| Abt-Buy, Walmart-Amazon, DBLP-ACM, DBLP-Scholar | DeepMatcher / Magellan data repository (https://github.com/anhaidgroup/deepmatcher/blob/master/Datasets.md) |
+| WDC Products | Web Data Commons (https://webdatacommons.org/largescaleproductcorpus/wdc-products/) |
+| billiger.de Products | https://wbsg-uni-mannheim.github.io/billiger-de-products |
+| Dn7 Walmart-Amazon | Walmart-Amazon re-blocked with DeepBlocker (Papadakis et al., ICDE 2024) |
+| Semi-HETER | Machamp benchmark (Wang et al., CIKM 2021) |
+
 ## Citation
 
 If you use the code, prompts, or machine-labeled training sets, please cite the paper:
