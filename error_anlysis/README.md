@@ -23,3 +23,13 @@ To measure teacher-label quality, we reviewed 1,028 test pairs across five bench
 | `partial` | Whether the batch was only partially reviewed. |
 | `Benchmark` | Error rate of the benchmark's own gold labels. |
 | `gpt-5.2`, `qwen`, `kimi` | Error rate of each teacher model. |
+
+## Two gold-label errors
+
+In both pairs, the published label is `match`, while the audit and all three teachers say `non_match`. Both are in `sampling_manifest.csv`.
+
+| | Abt-Buy, `abt_410#buy_645` | DBLP-Scholar, `dblp_746#scholar_11508` |
+|---|---|---|
+| Left record | apple 500gb time capsule wireless hard drive mb276lla, 299.0 | minimization of tree pattern queries, s amer-yahia , s cho , l lakshmanan , d srivastava, sigmod conference, 2001 |
+| Right record | apple time capsule network hard drive mb277ll/a, 1tb type a usb, 439.0 | minimization of tree patterns queries, s flesca , f furfaro , e masciari, proceedings of the 29th vldb conf |
+| Conflict | Capacity (500 GB and 1 TB) and model number (MB276LL/A and MB277LL/A) | Authors and venue |

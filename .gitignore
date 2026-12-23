@@ -228,7 +228,7 @@ old/
 /results/*
 !/results/*.csv
 !/results/README.md
-!/results/table7_direct_teachers/
+!/results/table6_direct_teachers/
 unsloth_compiled_cache/
 
 # Run-time CSVs and metrics regenerated from the (excluded) output/ tree

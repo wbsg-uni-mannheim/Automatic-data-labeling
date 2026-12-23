@@ -1405,7 +1405,7 @@ def _fit_matcher_ensemble(
 
     fitted: List[Dict[str, object]] = []
 
-    # Rule-style scorers (to mirror old rule+ml ensemble behavior).
+    # Rule-based matchers of the committee.
     base_dim = X_train.shape[1] - 1
     emb_idx = base_dim
 

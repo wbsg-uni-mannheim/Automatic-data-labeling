@@ -526,7 +526,6 @@ def _rank_probability_disagreements(
                 "votes_pos",
                 "votes_neg",
                 "conflict_count",
-                "vote_entropy",
                 "score_variance",
                 "mean_score",
             ]
@@ -556,13 +555,9 @@ def _rank_probability_disagreements(
         votes_pos = int(sum(votes))
         votes_neg = int(len(votes) - votes_pos)
         conflict_count = int(min(votes_pos, votes_neg))
-        p = float(votes_pos / len(votes))
-        vote_entropy = 0.0
-        if 0.0 < p < 1.0:
-            vote_entropy = float(-(p * np.log2(p) + (1.0 - p) * np.log2(1.0 - p)))
         mean_score = float(np.mean(scores))
         score_variance = float(np.var(scores))
-        if score_variance <= 1e-12 and vote_entropy <= 1e-12:
+        if score_variance <= 1e-12:
             continue
         rows.append(
             {
@@ -572,7 +567,6 @@ def _rank_probability_disagreements(
                 "votes_pos": votes_pos,
                 "votes_neg": votes_neg,
                 "conflict_count": conflict_count,
-                "vote_entropy": vote_entropy,
                 "score_variance": score_variance,
                 "mean_score": mean_score,
                 "mean_margin": float(abs(mean_score - 0.5)),
@@ -588,7 +582,6 @@ def _rank_probability_disagreements(
                 "votes_pos",
                 "votes_neg",
                 "conflict_count",
-                "vote_entropy",
                 "score_variance",
                 "mean_score",
                 "mean_margin",
@@ -596,8 +589,7 @@ def _rank_probability_disagreements(
         )
 
     return pd.DataFrame(rows).sort_values(
-        ["score_variance", "vote_entropy", "mean_margin", "conflict_count"],
-        ascending=[False, False, True, False],
+        "score_variance", ascending=False, kind="stable"
     ).reset_index(drop=True)
 
 

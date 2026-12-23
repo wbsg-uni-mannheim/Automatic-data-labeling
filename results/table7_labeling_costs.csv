@@ -1,0 +1,45 @@
+benchmark,item,unit,value,prompt_tokens,completion_tokens,usage
+abt-buy,similarity_search,USD,3.6941,1576203,66840,recorded
+abt-buy,active_learning_ml,USD,2.8060,1207311,49512,recorded
+abt-buy,active_learning_ditto,USD,2.8403,1210313,51592,recorded
+abt-buy,committee_fit_hours,hours,4.7292,,,
+walmart-amazon,similarity_search,USD,5.5325,2316610,105600,recorded
+walmart-amazon,active_learning_ml,USD,3.3292,1400219,62776,recorded
+walmart-amazon,active_learning_ditto,USD,2.6893,1126054,51336,recorded
+walmart-amazon,committee_fit_hours,hours,3.0951,,,
+dn7-walmart-amazon,similarity_search,USD,12.4497,5446925,208400,partly estimated
+dn7-walmart-amazon,active_learning_ml,USD,12.5339,5495008,208400,partly estimated
+dn7-walmart-amazon,active_learning_ditto,USD,12.4223,5431266,208400,partly estimated
+dn7-walmart-amazon,committee_fit_hours,hours,16.9164,,,
+wdc,similarity_search,USD,13.5392,6024131,214072,recorded
+wdc,active_learning_ml,USD,10.8298,4808758,172464,recorded
+wdc,active_learning_ditto,USD,13.1256,5828648,208960,recorded
+wdc,committee_fit_hours,hours,81.4856,,,
+billiger-de,similarity_search,USD,6.4083,2917795,93008,recorded
+billiger-de,active_learning_ditto,USD,6.7689,3092442,96936,recorded
+billiger-de,active_learning_ml,USD,3.4073,1555554,48936,partly estimated
+billiger-de,committee_fit_hours,hours,30.2303,,,
+dblp-acm,similarity_search,USD,6.6571,2774736,128664,recorded
+dblp-acm,active_learning_ml,USD,3.9789,1660767,76608,recorded
+dblp-acm,active_learning_ditto,USD,3.0033,1249953,58280,recorded
+dblp-acm,committee_fit_hours,hours,2.8937,,,
+dblp-scholar,similarity_search,USD,11.8969,4888742,238688,recorded
+dblp-scholar,active_learning_ml,USD,9.2237,3799106,183944,recorded
+dblp-scholar,active_learning_ditto,USD,7.5044,3084169,150504,recorded
+dblp-scholar,committee_fit_hours,hours,16.3517,,,
+semi-heter,similarity_search,USD,4.6741,2030895,80000,recorded
+semi-heter,active_learning_ditto,USD,1.0174,441705,17456,recorded
+semi-heter,active_learning_ml,USD,0.8064,350889,13736,recorded
+semi-heter,committee_fit_hours,hours,1.5962,,,
+geoer-sg,similarity_search,USD,12.13,,,partly estimated
+geoer-sg,active_learning_ml,USD,6.37,,,recorded
+geoer-sg,active_learning_ditto,USD,4.18,,,recorded
+geoer-sg,committee_fit_hours,hours,10.40,,,
+opensanctions-person,similarity_search,USD,10.95,,,partly estimated
+opensanctions-person,active_learning_ml,USD,4.77,,,partly estimated
+opensanctions-person,active_learning_ditto,USD,4.78,,,partly estimated
+opensanctions-person,committee_fit_hours,hours,6.46,,,
+musicbrainz-20k,similarity_search,USD,1.69,,,partly estimated
+musicbrainz-20k,active_learning_ml,USD,1.15,,,partly estimated
+musicbrainz-20k,active_learning_ditto,USD,1.15,,,partly estimated
+musicbrainz-20k,committee_fit_hours,hours,0.21,,,
