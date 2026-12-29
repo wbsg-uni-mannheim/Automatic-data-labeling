@@ -86,6 +86,23 @@ python scripts/labeling/active_learning_ditto.py \
   --run-name abt-buy_alditto
 ```
 
+**Core-set** selection starts from the candidate pool and the initial labeled set of an active-learning run (`faiss_candidates.csv` and `seed_labels.csv` in its run folder), picks the pairs, and then labels them:
+
+```bash
+python scripts/labeling/core_set.py \
+  --run-dir output/active_learning_ml/abt-buy_alml \
+  --left-csv benchmarks/abt-buy/abt-buy-train-left.csv \
+  --right-csv benchmarks/abt-buy/abt-buy-train-right.csv \
+  --left-emb benchmarks/abt-buy/embeddings/abt-buy_left_embeddings.npy \
+  --right-emb benchmarks/abt-buy/embeddings/abt-buy_right_embeddings.npy \
+  --fields title,description,price \
+  --target-size 6000 \
+  --output-dir output/core_set/abt-buy \
+  --dry-run
+```
+
+Drop `--dry-run` to call the teacher. `scripts/archive/ditto_internal/convert_active_labels_to_wdc.py` converts `labels_final.csv` into a training file.
+
 For Qwen 3.6 Plus or Kimi K2.6 as teacher, pass `--api-base-url https://openrouter.ai/api/v1 --api-key-env-var OPEN_ROUTER_API_KEY` and the OpenRouter model name, for example `--model moonshotai/kimi-k2.6`.
 
 ## Post-process a training set
@@ -99,7 +116,7 @@ python scripts/post_processing/build_cleaning_variants.py \
   --output-root output/cleaning/abt-buy
 ```
 
-The closure variants of Table 5 use `consistent_closure.filter_rows`, which drops positive bridge edges and then negatives inside the remaining positive components, and `closure_combinations.combine`, which intersects or unites these drops with the review disagreements. `scripts/post_processing/README.md` describes the scripts.
+The closure variants of Table 4 use `consistent_closure.filter_rows`, which drops positive bridge edges and then negatives inside the remaining positive components, and `closure_combinations.combine`, which intersects or unites these drops with the review disagreements. `scripts/post_processing/README.md` describes the scripts.
 
 ## Train and evaluate a student
 
@@ -136,13 +153,13 @@ benchmarks:
 python scripts/training/train_ditto.py --config my_config.yaml --run-name abt-buy_alditto_seed42
 ```
 
-The run folder holds `benchmark_report.json` with the test F1 and the resolved splits in `splits/`. `configs/ditto/benchmarks_training.yaml` lists the validation and test files and attributes of all eight benchmarks. The paper's Ditto runs are in one config per table: `table2_training_sources.yaml`, `table3_benchmark_pairs_gpt52_labels.yaml`, `table4_teachers.yaml`, `table5_post_processing.yaml`, and `figure2_label_budget.yaml`. Each holds one entry per released training set and seed, matching the rows of the corresponding file in `results/`, for example:
+The run folder holds `benchmark_report.json` with the test F1 and the resolved splits in `splits/`. `configs/ditto/benchmarks_training.yaml` lists the validation and test files and attributes of all eight benchmarks. The paper's Ditto runs are in one config per table: `table2_training_set_construction.yaml`, `table3_teachers.yaml`, `table4_post_processing.yaml`, and `figure2_label_budget.yaml`. They cover the eight product and literature benchmarks and hold one entry per released training set and seed, matching the rows of the corresponding file in `results/`, for example:
 
 ```bash
-python scripts/training/train_ditto.py --config configs/ditto/table2_training_sources.yaml --benchmarks abt-buy__active_learning_ditto__seed42
+python scripts/training/train_ditto.py --config configs/ditto/table2_training_set_construction.yaml --benchmarks abt-buy__active_learning_ditto__seed42
 ```
 
-**XGBoost** trains on the released sets of Table 6 and evaluates on the test sets:
+**XGBoost** trains on the released sets of Table 5 and evaluates on the test sets:
 
 ```bash
 python scripts/training/train_xgboost.py --seeds 42,52,62
@@ -169,3 +186,18 @@ python scripts/archive/qwen_internal/evaluate_lora.py \
 ```
 
 The validation file is the one a Ditto run writes to `splits/valid.json.gz`. The paper trains Qwen3-8B for up to 3 epochs and Qwen3-0.6B and 1.7B for up to 10, with early stopping on the validation loss. `scripts/archive/qwen_internal/baseline_zero_shot_eval.py` evaluates a Qwen3 model zero-shot on the converted test file.
+
+**Sudowoodo** is the self-supervised baseline of Table 2. `prepare_sudowoodo.py` writes the input files from the candidate pool of an active-learning run. `--labeled-json-gz` with `--labeled-n 500` adds the first 500 teacher labels of the AL-Ditto set:
+
+```bash
+python scripts/training/prepare_sudowoodo.py --benchmark abt-buy --pool candidates \
+  --candidates-csv output/active_learning_ditto/abt-buy_alditto/faiss_candidates.csv \
+  --left-csv benchmarks/abt-buy/abt-buy-train-left.csv --right-csv benchmarks/abt-buy/abt-buy-train-right.csv \
+  --labeled-json-gz artifacts/training_data/abt-buy/gpt-5.2/active_learning_ditto/abt-buy_train.json.gz --labeled-n 500 \
+  --out-dir output/sudowoodo/abt-buy_500
+python third_party/sudowoodo_modern/train_bt.py --data_dir output/sudowoodo/abt-buy_500 --out_dir output/sudowoodo/abt-buy_500_seed42 \
+  --task abt-buy --ssl_method combined --clustering --multiplier 8 --batch_size 64 --lr 5e-5 --lm roberta \
+  --n_ssl_epochs 3 --n_epochs 50 --max_len 128 --da cutoff --size 500 --fp16 --run_id 42 --bootstrap
+```
+
+For the setting without labels, leave out the two `--labeled` options and replace `--bootstrap` with `--zero`.

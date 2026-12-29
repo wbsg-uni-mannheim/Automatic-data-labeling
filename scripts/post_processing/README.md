@@ -8,8 +8,8 @@ Build the post-processing variants of the released training sets.
 | `build_drop_changed_profiles.py` | Drops pairs whose label changes under relabeling. |
 | `build_closure_bridge_profiles.py` | Builds the closure variants: closure-only, closure-and-relabel, and closure-or-relabel. |
 | `build_cleaning_variants.py` | Builds the variants from one frozen profile and one completed review. |
-| `consistent_closure.py` | Drops positive bridge edges and then negatives inside the remaining positive components (closure variant of Table 5). |
-| `closure_combinations.py` | Intersects or unites the closure drops with the review disagreements (Table 5). |
+| `consistent_closure.py` | Drops positive bridge edges and then negatives inside the remaining positive components (closure variant of Table 4). |
+| `closure_combinations.py` | Intersects or unites the closure drops with the review disagreements (Table 4). |
 
 For a new cleaning comparison, review the selected source profile once, then run:
 

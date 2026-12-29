@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train the feature-based students of Table 6 (XGBoost; RandomForest on request) on each
+"""Train the feature-based students of Table 5 (XGBoost; RandomForest on request) on each
 benchmark training set and GPT-5.2 training set, and evaluate them on the benchmark test set.
 
 Features per pair: per-field token-jaccard/exact-match/numeric-diff +
@@ -35,7 +35,7 @@ sys.path.insert(0, str(ROOT / "scripts" / "labeling"))
 from embeddings_io import load_embeddings  # noqa: E402
 OUT_RESULTS_DIR = ROOT / "output/traditional_students"
 
-# Training sets of Table 6: the released GPT-5.2 sets of the three selection strategies and the
+# Training sets of Table 5: the released GPT-5.2 sets of the three selection strategies and the
 # benchmark training files. billiger.de uses the 5,897-pair sets.
 BENCHMARKS = ["abt-buy", "walmart-amazon", "dn7-walmart-amazon", "wdc", "billiger-de", "dblp-acm", "dblp-scholar", "semi-heter"]
 METHOD_DIRS = {"sim": "similarity_search", "alml": "active_learning_ml", "alditto": "active_learning_ditto"}

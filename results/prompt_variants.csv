@@ -1,0 +1,13 @@
+benchmark,prompt,pairs,precision,recall,label_f1,delta_f1
+abt-buy,general-complex (standard),5000,87.02,96.27,91.41,
+abt-buy,general-simple,5000,86.63,95.52,90.86,-0.55
+abt-buy,domain-complex,5000,90.23,94.78,92.45,1.04
+abt-buy,rules,5000,89.55,95.9,92.61,1.2
+wdc,general-complex (standard),5000,97.77,89.2,93.29,
+wdc,general-simple,5000,97.74,89.7,93.55,0.26
+wdc,domain-complex,5000,97.74,89.84,93.63,0.34
+wdc,rules,5000,97.6,88.27,92.7,-0.59
+dblp-scholar,general-complex (standard),5000,90.41,92.53,91.46,
+dblp-scholar,general-simple,5000,90.34,90.75,90.55,-0.92
+dblp-scholar,domain-complex,5000,91.46,90.75,91.1,-0.36
+dblp-scholar,rules,5000,96.53,71.35,82.05,-9.41

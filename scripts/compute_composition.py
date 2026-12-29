@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Recompute the training-set composition of Table 10 from the released files.
+"""Recompute the training-set composition of Table 9 from the released files.
 
-Uses only the Python standard library. For every benchmark it compares the benchmark training set
-with the GPT-5.2 sets of similarity search (SS), AL-ML, and AL-Ditto:
+Uses only the Python standard library. For the eight product and literature benchmarks it compares the
+benchmark training set with the GPT-5.2 sets of the four selection strategies, one row per construction run:
 
-- positive and negative pairs and the positive rate,
+- pairs, positives, and the share of matches,
 - entity clusters: distinct cluster ids of the left and right records that occur in the set,
 - hard pairs: surface similarity s is the token Jaccard over lower-cased [a-z0-9]+ tokens from all
   record attributes except id and cluster_id. tau_p is the 25% quantile of s over the benchmark
   positives and tau_n the 75% quantile over the benchmark negatives (linear interpolation).
   Hard positives are positives with s <= tau_p, hard negatives are negatives with s >= tau_n.
 
-Writes results/table10_composition.csv.
+Table 9 shows the mean over the three runs. The rows of GeoER-SG, OpenSanctions Persons, and MusicBrainz 20K
+in results/table9_composition.csv are kept as they are, because their records are not part of this repository.
 """
 import csv
 import gzip
@@ -31,9 +32,9 @@ BENCH = {
     "dblp-scholar": ("dblp-scholar-train.json.gz", "dblp-scholar-valid.csv"),
     "semi-heter": ("semi-heter-train.json.gz", None),
 }
-METHODS = {"SS": "similarity_search", "AL-ML": "active_learning_ml", "AL-Ditto": "active_learning_ditto"}
-# billiger.de: Table 10 uses the 5,897-pair sets that match the benchmark training size.
-SUFFIX = {"billiger-de": "_5897"}
+METHODS = ("similarity_search", "core_set", "active_learning_ml", "active_learning_ditto")
+RUNS = {1: "", 2: "repeated_runs/run2", 3: "repeated_runs/run3"}
+OUTPUT = ROOT / "results/table9_composition.csv"
 # Semi-HETER: s for the generated sets uses the attribute values stored in the training files.
 FROM_ROWS = {"semi-heter"}
 
@@ -109,35 +110,34 @@ def benchmark_rows(benchmark):
 
 
 def main():
+    with open(OUTPUT, newline="") as handle:
+        kept = [row for row in csv.DictReader(handle) if row["benchmark"] not in BENCH]
     table = []
     for benchmark in BENCH:
-
         left, right = record_tables(benchmark)
         records = {**left, **right}  # some benchmark splits list a pair's records in swapped order
-        sources = {"Bench.": scored(benchmark_rows(benchmark), records)}
-        for name, folder in METHODS.items():
-            path = TD / benchmark / "gpt-5.2" / (folder + SUFFIX.get(benchmark, "")) / f"{benchmark}_train.json.gz"
-            sources[name] = scored(read_pairs(path), records, from_rows=benchmark in FROM_ROWS)
-        bench = sources["Bench."]
+        bench = scored(benchmark_rows(benchmark), records)
+        sources = [("benchmark", "", bench)]
+        for method in METHODS:
+            for run, folder in RUNS.items():
+                path = TD / benchmark / "gpt-5.2" / folder / method / f"{benchmark}_train.json.gz"
+                sources.append((method, run, scored(read_pairs(path), records, from_rows=benchmark in FROM_ROWS)))
         tau_p = quantile([s for label, s, _, _ in bench if label == 1], 0.25)
         tau_n = quantile([s for label, s, _, _ in bench if label == 0], 0.75)
-        for name, pairs in sources.items():
-            clusters = {c for _, _, cl, cr in pairs for c in (cl, cr) if c and c.lower() != "nan"}
-            values = {
-                "positives": sum(label == 1 for label, *_ in pairs),
-                "negatives": sum(label == 0 for label, *_ in pairs),
-                "clusters": len(clusters),
+        for method, run, pairs in sources:
+            positives = sum(label == 1 for label, *_ in pairs)
+            table.append({
+                "benchmark": benchmark, "source": method, "construction_run": run,
+                "pairs": len(pairs), "positives": positives, "match_share": f"{100 * positives / len(pairs):.2f}",
+                "clusters": len({c for _, _, cl, cr in pairs for c in (cl, cr) if c and c.lower() != "nan"}),
                 "hard_positives": sum(label == 1 and s <= tau_p for label, s, *_ in pairs),
                 "hard_negatives": sum(label == 0 and s >= tau_n for label, s, *_ in pairs),
-            }
-            table.append({"benchmark": benchmark, "source": name, **values,
-                          "positive_rate": f"{100 * values['positives'] / len(pairs):.2f}",
-                          "tau_p": f"{tau_p:.6f}", "tau_n": f"{tau_n:.6f}"})
-    with open(ROOT / "results/table10_composition.csv", "w", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=list(table[0]))
+                "tau_p": f"{tau_p:.6f}", "tau_n": f"{tau_n:.6f}"})
+    with open(OUTPUT, "w", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(table[0]), lineterminator="\n")
         writer.writeheader()
-        writer.writerows(table)
-    print(f"wrote results/table10_composition.csv ({len(table)} rows)")
+        writer.writerows(table + kept)
+    print(f"wrote {OUTPUT.relative_to(ROOT)} ({len(table)} computed rows, {len(kept)} kept rows)")
 
 
 if __name__ == "__main__":

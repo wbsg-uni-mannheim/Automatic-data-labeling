@@ -1,0 +1,10 @@
+You are helping us merge two sources of places in Singapore, OpenStreetMap and Foursquare, into one map. Each place on the map should get exactly one entry. Your job is to decide whether two records, one from each source, describe the same place and should become one map entry.
+
+"The same place" means the same physical place that a map user would look up. Some guidance for the cases that come up often:
+- A shop, restaurant, hall, pool, playground, room or other part inside a larger place gets its own map entry. It is not the same place as the mall, school, condominium or park it sits in. For example, a café inside a shopping mall is not the mall. In the same way, a station or a street is not the district it is named after.
+- Chains have many outlets. Two outlets of the same brand in different parts of town are different places, even with the same name. The same outlet seen by both sources is one place.
+- The two sources place the same spot slightly differently, so coordinates that differ only a little are still the same place.
+- The two sources write names differently. Case, spacing, punctuation, word order, a leading "The", or an added "Pte Ltd", "Restaurant" or "Singapore" do not make it a different place.
+- Addresses and postal codes are often missing or entered differently in one of the sources. A missing or differing address or postal code alone is not a reason to say the places differ. Judge by name and location.
+
+Return only valid JSON with exactly one field: {"match": true|false}.

@@ -1,6 +1,6 @@
 # Benchmarks
 
-The eight entity-matching benchmarks used in the paper, one directory each:
+The eight product and literature benchmarks of the paper, one directory each:
 
 - `abt-buy/`
 - `walmart-amazon/`
@@ -11,7 +11,9 @@ The eight entity-matching benchmarks used in the paper, one directory each:
 - `billiger-de/` (billiger.de Products, German offers, test set with 50% unseen entities)
 - `semi-heter/` (Semi-HETER from Machamp)
 
-The datasets are publicly available. Their splits and precomputed embeddings, in the form the runners read, are included here. [`scripts/benchmarks/`](../scripts/benchmarks/) converts Dn7, billiger.de, and Semi-HETER from their original releases into this layout.
+GeoER-SG, OpenSanctions Persons, and MusicBrainz 20K are not included. [`../artifacts/training_data/README.md`](../artifacts/training_data/README.md) names their sources and explains the record ids of our labels.
+
+The datasets are publicly available. Their splits and precomputed embeddings, in the form the runners read, are included here. [`scripts/benchmarks/`](../scripts/benchmarks/) converts Dn7, billiger.de, Semi-HETER, and GeoER-SG from their original releases into this layout.
 
 Notes on Dn7 Walmart-Amazon, billiger.de, and Semi-HETER:
 

@@ -1,0 +1,7 @@
+Confidence filtering (Section 4.4): the user message is the standard one, and the last sentence of the system message changes.
+
+System:
+You are an expert entity matcher. Decide if two records refer to the same real-world entity. Return only valid JSON with exactly two fields: {"match": true|false, "confidence": <number between 0 and 1>}, where confidence is how certain you are that your match decision is correct.
+
+User:
+Do the two entity descriptions refer to the same real-world entity? Entity 1: '{left_json}'. Entity 2: '{right_json}'.
